@@ -61,7 +61,7 @@ test('home leads through one connected work before secondary discovery', async (
   expect(await recentLearning.evaluate((element) => element.getBoundingClientRect().top))
     .toBeLessThan(await fieldIndex.evaluate((element) => element.getBoundingClientRect().top));
 
-  await expect(page.locator('.field-index')).not.toContainText('0개의 기록');
+  await expect(page.locator('.field-index').getByText('0개의 기록', { exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: '기록 유형' })).toHaveCount(0);
   await expect(page.locator('.project-card__connections').first()).toBeVisible();
   await expect(page.locator('.project-card__path-step').first()).toBeVisible();
