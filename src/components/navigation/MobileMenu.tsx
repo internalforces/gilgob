@@ -48,7 +48,7 @@ export default function MobileMenu({ items, utilityItems, githubHref }: Props) {
     const background = document.querySelectorAll<HTMLElement>('#main-content, .site-footer');
     document.body.classList.add('menu-open');
     background.forEach((element) => { element.inert = true; });
-    window.requestAnimationFrame(() => closeRef.current?.focus());
+    closeRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {

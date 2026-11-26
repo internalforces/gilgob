@@ -29,7 +29,7 @@ test('mobile menu contains keyboard focus and locks background scrolling', async
   await expect(page.locator('body')).toHaveClass(/menu-open/);
   const dialog = page.getByRole('dialog', { name: '모바일 메뉴' });
   await expect(dialog).toBeVisible();
-  await dialog.getByRole('button', { name: '모바일 메뉴 닫기' }).focus();
+  await expect(dialog.getByRole('button', { name: '모바일 메뉴 닫기' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(dialog.getByRole('link', { name: 'GitHub 프로필 열기' })).toBeFocused();
 });

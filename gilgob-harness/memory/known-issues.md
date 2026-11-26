@@ -44,6 +44,15 @@ Permanent direction: Proposed fix scope and required approval gates.
 
 ## Resolved Issues
 
+### ISS-005: Opening the mobile menu could override keyboard focus
+
+- Severity: Low
+- Found: 2026-11-26
+- Status: Resolved
+- Affected paths: `src/components/navigation/MobileMenu.tsx`, `tests/e2e/mobile.spec.ts`
+
+Opening the dialog scheduled focus on its close button for the next animation frame. A rapid Shift+Tab could move focus to the GitHub link before that callback ran. The menu now sets initial focus in its layout effect. The browser test checks that initial focus and the subsequent keyboard movement.
+
 ### ISS-004: Two DNS wiki-links failed to open the published article
 
 - Severity: Medium
