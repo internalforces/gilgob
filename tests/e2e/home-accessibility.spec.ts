@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readContentIndex } from '../../src/lib/content/index-store';
 import { pagePath } from './helpers';
 
 const homeUrl = pagePath('/');
@@ -61,12 +62,32 @@ test('home leads through one connected work before secondary discovery', async (
   expect(await recentLearning.evaluate((element) => element.getBoundingClientRect().top))
     .toBeLessThan(await fieldIndex.evaluate((element) => element.getBoundingClientRect().top));
 
-  await expect(page.locator('.field-index').getByText('0개의 기록', { exact: true })).toHaveCount(0);
+  const published = readContentIndex().documents.filter((document) => !document.draft);
+  for (const subject of await page.locator('.field-index__subjects a').all()) {
+    const url = new URL(await subject.getAttribute('href') ?? '', page.url());
+    const count = published.filter((document) =>
+      pagePath(`/${document.kind}/`) === url.pathname && document.category === url.searchParams.get('category')
+    ).length;
+    expect(count).toBeGreaterThan(0);
+    await expect(subject.locator('span')).toHaveText(`${count.toLocaleString('ko-KR')}개의 기록`);
+  }
   await expect(page.getByRole('heading', { name: '기록 유형' })).toHaveCount(0);
-  await expect(page.locator('.project-card__connections').first()).toBeVisible();
-  await expect(page.locator('.project-card__path-step').first()).toBeVisible();
-  await expect(page.locator('.project-card__path-step').first().getByRole('link'))
-    .toHaveAttribute('href', pagePath('/explorations/signal-hub-deterministic-pipeline'));
+  const projectCard = page.locator('.project-card').first();
+  await expect(projectCard.locator('.project-card__connections')).toBeVisible();
+  const projectTitle = await projectCard.getByRole('heading', { level: 3 }).innerText();
+  const project = published.find((document) => document.kind === 'projects' && document.title === projectTitle);
+  if (!project) throw new Error(`Missing public project: ${projectTitle}`);
+  const connectedIds = new Set([...project.backlinks, ...project.outgoing, ...project.related]);
+  const connected = published.filter((document) => document.id !== project.id && connectedIds.has(document.id));
+  const links = projectCard.locator('.project-card__path-step a');
+  await expect(links).toHaveCount(Math.min(connected.length, 3));
+  for (const link of await links.all()) {
+    const title = await link.innerText();
+    const target = connected.find((document) => document.title === title);
+    if (!target) throw new Error(`Unexpected project connection: ${title}`);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', pagePath(target.url));
+  }
   await expect(page.locator('.recent-learning__heading')).toContainText('최근 공개된 학습 기록');
   await expect(page.locator('.project-card__visual')).toHaveCount(0);
 });

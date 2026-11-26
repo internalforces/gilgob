@@ -7,7 +7,7 @@ Harness Version: 1.1
 
 # gilgob Dependencies
 
-_Last updated: 2026-08-21_
+_Last updated: 2026-11-26_
 
 `package.json` and `package-lock.json` are authoritative for package names, versions, and transitive dependencies. This file explains why direct dependencies exist.
 
@@ -28,6 +28,7 @@ _Last updated: 2026-08-21_
 | `cytoscape` | `^3.34.1` | Knowledge graph rendering |
 | `gsap` | `^3.15.0` | Motion and animation |
 | `fast-glob` | `^3.3.3` | Content file discovery |
+| `github-slugger` | `2.0.0` | Match Astro's file-derived content routes in the wiki-link index |
 | `gray-matter` | `^4.0.3` | Markdown frontmatter parsing |
 | `js-yaml` | `^5.3.0` | YAML data parsing |
 | `remark-parse` | `^11.0.0` | Markdown syntax tree parsing |

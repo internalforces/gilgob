@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-23T03:25:53Z",
+  "title": "Design System: gilgob",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "관측 캔버스",
+        "canonical": "#f6f8fb",
+        "tonalRamp": ["oklch(15% 0.005 258.3)", "oklch(27% 0.005 258.3)", "oklch(39% 0.005 258.3)", "oklch(51% 0.005 258.3)", "oklch(63% 0.005 258.3)", "oklch(75% 0.005 258.3)", "oklch(87% 0.005 258.3)", "oklch(95% 0.005 258.3)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "백색 표면",
+        "canonical": "#ffffff",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(27% 0 0)", "oklch(39% 0 0)", "oklch(51% 0 0)", "oklch(63% 0 0)", "oklch(75% 0 0)", "oklch(87% 0 0)", "oklch(95% 0 0)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "심해 잉크",
+        "canonical": "#0d1b36",
+        "tonalRamp": ["oklch(15% 0.056 262.2)", "oklch(27% 0.056 262.2)", "oklch(39% 0.056 262.2)", "oklch(51% 0.056 262.2)", "oklch(63% 0.056 262.2)", "oklch(75% 0.056 262.2)", "oklch(87% 0.056 262.2)", "oklch(95% 0.056 262.2)"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "안개 메타",
+        "canonical": "#65708a",
+        "tonalRamp": ["oklch(15% 0.043 267)", "oklch(27% 0.043 267)", "oklch(39% 0.043 267)", "oklch(51% 0.043 267)", "oklch(63% 0.043 267)", "oklch(75% 0.043 267)", "oklch(87% 0.043 267)", "oklch(95% 0.043 267)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "좌표선",
+        "canonical": "#dce3ec",
+        "tonalRamp": ["oklch(15% 0.014 254.6)", "oklch(27% 0.014 254.6)", "oklch(39% 0.014 254.6)", "oklch(51% 0.014 254.6)", "oklch(63% 0.014 254.6)", "oklch(75% 0.014 254.6)", "oklch(87% 0.014 254.6)", "oklch(95% 0.014 254.6)"]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "관측소 블루",
+        "canonical": "#1d63ff",
+        "tonalRamp": ["oklch(15% 0.241 262.9)", "oklch(27% 0.241 262.9)", "oklch(39% 0.241 262.9)", "oklch(51% 0.241 262.9)", "oklch(63% 0.241 262.9)", "oklch(75% 0.241 262.9)", "oklch(87% 0.241 262.9)", "oklch(95% 0.241 262.9)"]
+      },
+      "signal": {
+        "role": "secondary",
+        "displayName": "생장 신호",
+        "canonical": "#37c998",
+        "tonalRamp": ["oklch(15% 0.141 165.6)", "oklch(27% 0.141 165.6)", "oklch(39% 0.141 165.6)", "oklch(51% 0.141 165.6)", "oklch(63% 0.141 165.6)", "oklch(75% 0.141 165.6)", "oklch(87% 0.141 165.6)", "oklch(95% 0.141 165.6)"]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "위험 신호",
+        "canonical": "#c43d4b",
+        "tonalRamp": ["oklch(15% 0.171 18.8)", "oklch(27% 0.171 18.8)", "oklch(39% 0.171 18.8)", "oklch(51% 0.171 18.8)", "oklch(63% 0.171 18.8)", "oklch(75% 0.171 18.8)", "oklch(87% 0.171 18.8)", "oklch(95% 0.171 18.8)"]
+      }
+    },
+    "typographyMeta": {
+      "display-max": { "displayName": "Display Max", "purpose": "유동형 디스플레이 제목의 5.5rem 상한." },
+      "headline-max": { "displayName": "Headline Max", "purpose": "유동형 섹션 제목의 3.5rem 상한." },
+      "title": { "displayName": "Title", "purpose": "카드와 패널의 제목." },
+      "body": { "displayName": "Body", "purpose": "인터페이스 설명과 일반 본문." },
+      "body-reading": { "displayName": "Reading Body", "purpose": "제한된 읽기 열 안의 긴 지식 문서." },
+      "metadata-label": { "displayName": "Metadata Label", "purpose": "Geist Mono 우선 스택을 쓰는 분류와 짧은 상태 레이블." },
+      "metadata-data": { "displayName": "Metadata Data", "purpose": "시스템 모노스페이스를 쓰는 수치, 날짜, 인덱스와 운영 데이터." },
+      "tag-link": { "displayName": "Tag Link", "purpose": "탐색 가능한 주제를 표시하는 블루 모노스페이스 링크." },
+      "tag-meta": { "displayName": "Tag Meta", "purpose": "홈 카드의 수동적인 분류를 표시하는 muted 산세리프 메타데이터." },
+      "control": { "displayName": "Control", "purpose": "버튼과 주요 조작부의 레이블." }
+    },
+    "shadows": [
+      { "name": "home-search", "value": "0 1.25rem 3.5rem color-mix(in srgb, var(--ink) 8%, transparent)", "purpose": "홈의 주요 검색 진입점." },
+      { "name": "menu", "value": "0 1rem 2.5rem color-mix(in srgb, var(--ink) 14%, transparent)", "purpose": "드롭다운 메뉴." },
+      { "name": "mobile-panel", "value": "0 1.25rem 3rem color-mix(in srgb, var(--ink) 18%, transparent)", "purpose": "모바일 내비게이션 패널." },
+      { "name": "modal", "value": "0 2.5rem 7rem color-mix(in srgb, var(--ink) 26%, transparent)", "purpose": "검색 대화상자." }
+    ],
+    "motion": [
+      { "name": "state-standard", "value": "180ms ease", "purpose": "색상, 경계, 이동과 펼침 상태의 기본 전환." },
+      { "name": "result-fast", "value": "150ms ease", "purpose": "검색 결과의 빠른 호버와 활성 상태." },
+      { "name": "loading-pulse", "value": "900ms ease-in-out infinite alternate", "purpose": "검색 로딩 신호. reduced motion에서는 제거한다." }
+    ],
+    "breakpoints": [
+      { "name": "smallest", "value": "31rem" },
+      { "name": "compact", "value": "45rem" },
+      { "name": "navigation", "value": "52rem" },
+      { "name": "reading", "value": "64rem" },
+      { "name": "wide-nav", "value": "70rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "주요 이동과 복구 행동을 위한 관측소 블루 버튼.",
+      "html": "<button class=\"ds-btn-primary\">계속 탐색하기</button>",
+      "css": ".ds-btn-primary { min-height: 2.75rem; padding: 0.7rem 1rem; border: 1px solid var(--primary); border-radius: 0.65rem; background: var(--primary); color: var(--surface); font: 650 0.925rem/1 'Geist Variable', 'Noto Sans KR', system-ui, sans-serif; cursor: pointer; transition: border-color 180ms ease, transform 180ms ease; } .ds-btn-primary:hover { border-color: color-mix(in srgb, var(--primary) 82%, var(--ink)); transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "선과 백색 표면으로 조작 가능성을 드러내는 보조 버튼.",
+      "html": "<button class=\"ds-btn-secondary\">프로젝트 보기</button>",
+      "css": ".ds-btn-secondary { min-height: 2.75rem; padding: 0.7rem 1rem; border: 1px solid var(--line); border-radius: 0.65rem; background: var(--surface); color: var(--ink); font: 650 0.925rem/1 'Geist Variable', 'Noto Sans KR', system-ui, sans-serif; cursor: pointer; transition: border-color 180ms ease, color 180ms ease, transform 180ms ease; } .ds-btn-secondary:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); color: var(--primary); transform: translateY(-1px); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }"
+    },
+    {
+      "name": "Standard Input",
+      "kind": "input",
+      "refersTo": "input-standard",
+      "description": "필터와 일반 검색에 쓰는 단정한 백색 입력 필드.",
+      "html": "<label class=\"ds-input-label\">지식 검색<input class=\"ds-input\" type=\"search\" placeholder=\"제목 또는 태그\"></label>",
+      "css": ".ds-input-label { display: grid; gap: 0.4rem; color: var(--muted); font: 650 0.78rem/1.4 'Geist Variable', 'Noto Sans KR', system-ui, sans-serif; } .ds-input { min-height: 2.75rem; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 0.45rem; background: var(--surface); color: var(--ink); font: 400 1rem/1.6 'Geist Variable', 'Noto Sans KR', system-ui, sans-serif; } .ds-input:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--line)); } .ds-input:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }"
+    },
+    {
+      "name": "Content Card",
+      "kind": "card",
+      "refersTo": "card-content",
+      "description": "메타데이터, 제목, 설명과 태그를 좌표 격자 안에 배치하는 콘텐츠 카드.",
+      "html": "<article class=\"ds-content-card\"><span class=\"ds-card-signal\" aria-hidden=\"true\"></span><p class=\"ds-card-meta\">지식 / 데이터베이스</p><h3>관계를 따라 읽는 지식</h3><p class=\"ds-card-copy\">개념과 기록을 연결해 다시 사용할 수 있게 정리합니다.</p><p class=\"ds-card-tags\">#연결 #학습</p></article>",
+      "css": ".ds-content-card { position: relative; padding: 2.25rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 72%, transparent); color: var(--ink); font-family: 'Geist Variable', 'Noto Sans KR', system-ui, sans-serif; transition: background-color 180ms ease, transform 180ms ease; } .ds-content-card:hover { background: var(--surface); transform: translateY(-2px); } .ds-card-signal { position: absolute; top: 1.25rem; right: 1.25rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--signal) 14%, transparent); } .ds-card-meta { margin: 0; color: var(--muted); font: 700 0.75rem/1.4 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.04em; } .ds-content-card h3 { margin: 1.25rem 0 0.75rem; font-size: 1.75rem; line-height: 1.25; letter-spacing: -0.025em; } .ds-card-copy { margin: 0; color: var(--muted); line-height: 1.6; } .ds-card-tags { margin: 2rem 0 0; color: var(--primary); font-size: 0.78rem; } .ds-content-card:focus-within { outline: 3px solid var(--primary); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "description": "현재 위치와 탐색 가능성을 얇은 블루 선으로 표시하는 데스크톱 내비게이션.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"예시 메뉴\"><a href=\"#\">지식</a><a href=\"#\" aria-current=\"page\">탐구</a><a href=\"#\">프로젝트</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 1.3rem; font-family: 'Geist Variable', 'Noto Sans KR', system-ui, sans-serif; } .ds-nav a { position: relative; padding-block: 0.6rem; color: var(--muted); font-size: 0.86rem; font-weight: 580; text-decoration: none; transition: color 180ms ease; } .ds-nav a::after { position: absolute; right: 0; bottom: 0.28rem; left: 0; height: 1px; background: var(--primary); content: ''; transform: scaleX(0); transform-origin: right; transition: transform 180ms ease; } .ds-nav a:hover, .ds-nav a[aria-current='page'] { color: var(--ink); } .ds-nav a:hover::after, .ds-nav a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; } .ds-nav a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tag Link",
+      "kind": "chip",
+      "refersTo": "tag-link",
+      "description": "연결 가능한 주제를 나타내는 작은 블루 탐색 태그.",
+      "html": "<a class=\"ds-tag-link\" href=\"#\">#네트워크</a>",
+      "css": ".ds-tag-link { color: var(--primary); font: 700 0.78rem/1.4 'Geist Mono', ui-monospace, monospace; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.2em; } .ds-tag-link:hover { text-decoration-thickness: 2px; } .ds-tag-link:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tag Meta",
+      "kind": "chip",
+      "refersTo": "tag-meta",
+      "description": "홈의 프로젝트·학습 카드에서 수동적인 분류를 나타내는 muted 메타 태그.",
+      "html": "<span class=\"ds-tag-meta\">#학습</span>",
+      "css": ".ds-tag-meta { color: var(--muted); font: 400 0.76rem/1.4 'Geist Variable', 'Noto Sans KR', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Home Search Trigger",
+      "kind": "custom",
+      "description": "전체 지식 탐색을 시작하는 넓은 대표 검색 진입점.",
+      "html": "<button class=\"ds-search-trigger\"><span class=\"ds-search-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"></circle><path d=\"m16 16 4 4\"></path></svg></span><span><strong>지식 전체에서 검색</strong><small>제목, 본문, 태그와 분야를 찾아보세요.</small></span><kbd>⌘ K</kbd></button>",
+      "css": ".ds-search-trigger { display: grid; width: 100%; min-height: 6.25rem; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 1.2rem 2rem; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: 0 1.25rem 3.5rem color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); font-family: 'Geist Variable', 'Noto Sans KR', system-ui, sans-serif; text-align: left; cursor: pointer; transition: border-color 180ms ease, transform 180ms ease; } .ds-search-trigger:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); transform: translateY(-2px); } .ds-search-trigger:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; } .ds-search-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--primary) 9%, var(--surface)); color: var(--primary); } .ds-search-icon svg { display: block; } .ds-search-trigger strong, .ds-search-trigger small { display: block; } .ds-search-trigger small { margin-top: 0.1rem; color: var(--muted); font-size: 0.875rem; } .ds-search-trigger kbd { padding: 0.35rem 0.55rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 0.4rem; background: var(--canvas); color: var(--muted); font: 650 0.78rem/1 inherit; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "연결의 관측소",
+    "overview": "gilgob은 지식 조각을 전시하는 선반이 아니라, 개념·탐구·프로젝트·학습 기록 사이의 관계를 관찰하는 조용한 관측소다. 넓은 여백, 정밀한 선, 절제된 블루와 작은 생장 신호가 정보의 구조를 드러내며, 장식보다 연결과 읽기 흐름을 우선한다.\n\n화면은 정밀하고 차분하며 연결된 인상을 유지한다. 큰 제목과 작은 모노스페이스 메타데이터의 대비로 관측 범위를 전환하고, 카드·목록·그래프는 동일한 잉크와 선 체계를 공유한다. 과장되고 번쩍이는 테크 대시보드처럼 보이는 효과, 불필요한 광택, 상시 부유하는 패널은 이 세계에 속하지 않는다.",
+    "keyCharacteristics": [
+      "밝고 서늘한 캔버스 위에 선명한 심해 잉크를 배치한다.",
+      "관측소 블루는 탐색과 상호작용, 생장 신호는 상태와 연결의 징후에만 쓴다.",
+      "큰 산세리프 제목과 작은 모노스페이스 메타데이터로 정보의 축척을 구분한다.",
+      "평면을 기본으로 삼고, 구조는 1px 경계선·색면·여백으로 만든다.",
+      "원형 노드, 궤도, 신호점은 지식 연결을 암시하는 반복 모티프다."
+    ],
+    "rules": [
+      { "name": "The Signal Scarcity Rule", "body": "생장 신호는 화면의 작은 점과 상태 표시에만 나타난다. 희소성이 살아 있다는 의미를 만든다.", "section": "colors" },
+      { "name": "The Blue Means Navigation Rule", "body": "관측소 블루는 이동, 선택, 포커스 또는 직접 조작 가능한 상태를 우선해서 표시한다.", "section": "colors" },
+      { "name": "The Scale Contrast Rule", "body": "큰 제목과 작은 메타데이터 사이의 대비를 분명히 하고, 중간 크기 위계를 불필요하게 늘리지 않는다.", "section": "typography" },
+      { "name": "The Korean Legibility Rule", "body": "한국어 제목은 음수 자간을 사용하되 글자가 충돌하지 않게 하고, 긴 본문은 1.75 행간과 제한된 읽기 폭을 지킨다.", "section": "typography" },
+      { "name": "The No New Eyebrow Rule", "body": "현재 콘텐츠 인덱스와 읽기 화면의 눈썹 문구는 기존 화면을 보존하기 위한 예외다. 새 화면이나 새 섹션에는 눈썹 문구를 생성 규칙으로 적용하지 않고 제목 자체로 위계를 만든다.", "section": "typography" },
+      { "name": "The Reading Column Rule", "body": "긴 문장은 최대 760px 안에서 읽히며, 주변 탐색 정보가 본문 폭을 침범하지 않는다.", "section": "layout" },
+      { "name": "The Collapse With Purpose Rule", "body": "반응형 전환은 단순 축소가 아니라 보조 열 숨김, 한 열 재배치, 전체 화면 대화상자로 작업 방식을 바꾼다.", "section": "layout" },
+      { "name": "The Flat-By-Default Rule", "body": "정적인 콘텐츠 표면에는 그림자를 추가하지 않는다. 떠 있는 문맥이 실제로 존재할 때만 고도를 사용한다.", "section": "elevation" },
+      { "name": "The Radius Hierarchy Rule", "body": "작은 조작부에서 독립 표면으로 갈수록 반지름을 키우되, 하나의 컴포넌트 안에서는 같은 단계의 모서리를 유지한다.", "section": "shapes" },
+      { "name": "The Circle Means Signal Rule", "body": "완전한 원은 상태, 노드, 궤도 또는 아이콘처럼 연결을 암시하는 요소에 예약한다.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** 관측소 블루를 링크, 선택, 포커스와 주요 행동에 일관되게 사용한다.",
+      "**Do** 생장 신호를 작은 상태점과 연결 징후에만 사용한다.",
+      "**Do** 정적 콘텐츠의 깊이를 1px 선, 색면, 여백과 타이포그래피 위계로 만든다.",
+      "**Do** 긴 한국어 본문을 760px 이내, 1.75 행간으로 유지한다.",
+      "**Do** 모든 상호작용에 명확한 호버와 키보드 포커스 상태를 제공하고 `prefers-reduced-motion`을 존중한다.",
+      "**Do** 기존 화면의 눈썹 문구는 호환성 예외로만 유지한다."
+    ],
+    "donts": [
+      "**Don't** 과장된 네온, 글로우, 다중 그라디언트로 테크 대시보드처럼 꾸미지 않는다.",
+      "**Don't** 모든 카드에 그림자를 넣거나 정적 표면을 상시 떠 있게 만들지 않는다.",
+      "**Don't** 생장 신호를 일반 강조색, 장식 배경 또는 위험 상태에 사용하지 않는다.",
+      "**Don't** 본문, 카드, 내비게이션마다 다른 반지름 체계를 임의로 만들지 않는다.",
+      "**Don't** 작은 화면에서 데스크톱 구성을 단순히 축소하지 않는다. 보조 정보를 접고 핵심 작업을 한 열로 재구성한다.",
+      "**Don't** 새 화면이나 새 섹션의 제목 위에 눈썹 문구를 추가하지 않는다."
+    ]
+  }
+}

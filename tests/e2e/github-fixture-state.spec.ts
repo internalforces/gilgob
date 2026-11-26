@@ -10,7 +10,7 @@ test.skip(
   'ready 또는 stale GitHub 캐시 fixture 상태를 명시한 검증에서만 실행합니다.',
 );
 
-test('fixture GitHub activity remains safe and accessible on desktop and mobile', async ({ page }) => {
+test('fixture GitHub activity remains safe and accessible on desktop and mobile', async ({ page }, testInfo) => {
   for (const [name, viewport] of Object.entries({
     desktop: { width: 1280, height: 900 },
     mobile: { width: 390, height: 844 },
@@ -44,6 +44,6 @@ test('fixture GitHub activity remains safe and accessible on desktop and mobile'
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     const results = await new AxeBuilder({ page }).include('[data-github-activity]').analyze();
     expect(results.violations).toEqual([]);
-    await section.screenshot({ path: `/tmp/gilgob-github-${expectedState}-${name}.png` });
+    await section.screenshot({ path: testInfo.outputPath(`github-${expectedState}-${name}.png`) });
   }
 });

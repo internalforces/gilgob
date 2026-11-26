@@ -37,6 +37,20 @@ test('moves keyboard focus from the skip link to the main content', async ({ pag
   await expect(page.locator('#main-content')).toBeFocused();
 });
 
+test('opens the same DNS article from both wiki links', async ({ page }) => {
+  const dnsPath = pagePath('/knowledge/network/dns는-어떻게-동작할까');
+  const dnsTitle = 'DNS는 어떻게 동작할까?';
+  for (const [source, label] of [
+    ['/knowledge/network/tcp-udp/', 'DNS'],
+    ['/logs/2026-09-03-dns-trace-and-troubleshooting/', dnsTitle],
+  ]) {
+    await page.goto(pagePath(source));
+    await page.locator('.prose').getByRole('link', { name: label, exact: true }).click();
+    await expect(page).toHaveURL((url) => decodeURI(url.pathname).replace(/\/$/, '') === dnsPath);
+    await expect(page.getByRole('heading', { level: 1, name: dnsTitle, exact: true })).toBeVisible();
+  }
+});
+
 test('serves the Korean 404 page and base-aware discovery files', async ({ page, request }) => {
   await page.goto(pagePath('/missing-page/'));
   await expect(page.getByRole('heading', { level: 1, name: '페이지를 찾을 수 없습니다.' })).toBeVisible();

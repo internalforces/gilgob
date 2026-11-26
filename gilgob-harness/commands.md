@@ -41,7 +41,10 @@ npm run check       # Astro and TypeScript checks
 npm test            # Vitest unit and integration tests
 npm run build       # Check, static build, and Pagefind indexing
 npm run test:e2e    # Playwright acceptance tests
+npm run test:github-states  # Build and browser-test the empty, ready, and stale GitHub states
 ```
+
+The GitHub state command copies build inputs from the current working tree, including uncommitted edits, into a temporary directory. It reuses installed packages and builds each fixture there with an empty GitHub token. Repository caches, build output, and Playwright results stay in place throughout. The runner removes the temporary directory after success, failure, or a handled interruption. The preview server requires local port 4321.
 
 Watch mode:
 

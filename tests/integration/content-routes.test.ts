@@ -1,7 +1,9 @@
 import { execFile } from 'node:child_process';
 import { access, readFile, rm, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
+import fg from 'fast-glob';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { readContentIndex } from '../../src/lib/content/index-store';
 
 const execFileAsync = promisify(execFile);
 const basePath = 'dist';
@@ -251,18 +253,25 @@ nextStep: "검증 범위를 확장합니다."
     expect(indexHtml).toContain('data-pagefind-meta="type:');
   });
 
-  it('renders the published Signal Hub exploration without restoring the deleted exploration route', async () => {
-    const indexHtml = await readFile(`${basePath}/explorations/index.html`, 'utf8');
-    const detailHtml = await readFile(
-      `${basePath}/explorations/signal-hub-deterministic-pipeline/index.html`,
-      'utf8',
-    );
+  it('lists exactly the published explorations and their detail routes', async () => {
+    const directory = `${basePath}/explorations`;
+    const indexHtml = await readFile(`${directory}/index.html`, 'utf8');
+    const publishedIds = readContentIndex().documents
+      .filter((document) => document.kind === 'explorations' && !document.draft)
+      .map((document) => document.id).sort();
+    const cardIds = Array.from(indexHtml.matchAll(/\bdata-entry-id="([^"]+)"/g), ([, id]) => decodeHtmlAttribute(id));
+    const detailPages = await fg('*/**/index.html', { cwd: directory });
+    const detailIds = detailPages.map((path) => `explorations/${path.replace(/\/index\.html$/, '')}`);
 
-    expect(indexHtml).toContain('전체 1개 중 1개');
-    expect(indexHtml).toContain('data-entry-id="explorations/signal-hub-deterministic-pipeline"');
-    expect(indexHtml).toContain('href="/gilgob/explorations/signal-hub-deterministic-pipeline"');
-    expect(detailHtml).toContain('data-pagefind-body');
-    await expect(access(`${basePath}/explorations/llm-watermark/index.html`)).rejects.toMatchObject({ code: 'ENOENT' });
+    expect(indexHtml).toContain(`전체 ${publishedIds.length}개 중 ${publishedIds.length}개`);
+    expect(cardIds.sort()).toEqual(publishedIds);
+    expect(detailIds.sort()).toEqual(publishedIds);
+    for (const id of publishedIds) {
+      expect(indexHtml).toContain(`href="/gilgob/${id}"`);
+      const detailHtml = await readFile(`${basePath}/${id}/index.html`, 'utf8');
+      expect(detailHtml).toContain('data-pagefind-body');
+    }
+    await expect(access(`${directory}/llm-watermark/index.html`)).rejects.toMatchObject({ code: 'ENOENT' });
   });
 
   it.each([

@@ -100,6 +100,22 @@ describe('content index', () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
+  it('matches Astro routes for mixed-case file names and nested index pages', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'gilgob-route-slug-'));
+    const directory = join(root, 'knowledge', 'Network Guides', 'DNS는 어떻게 동작할까');
+    try {
+      await mkdir(directory, { recursive: true });
+      await cp('tests/fixtures/content-index/knowledge/database/b-tree.md', join(directory, 'index.md'));
+      const index = await buildContentIndex(root);
+      expect(index.documents[0]).toMatchObject({
+        id: 'knowledge/network-guides/dns는-어떻게-동작할까',
+        url: '/knowledge/network-guides/dns는-어떻게-동작할까',
+      });
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it('fails on duplicate aliases', async () => {
     await expect(buildContentIndex('tests/fixtures/duplicate-alias')).rejects.toThrow('중복 별칭');
   });

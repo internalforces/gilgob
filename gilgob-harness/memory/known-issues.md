@@ -7,7 +7,7 @@ Harness Version: 1.1
 
 # Known Issues: gilgob
 
-_Last updated: 2026-08-23_
+_Last updated: 2026-11-26_
 
 ## Active Bugs
 
@@ -43,6 +43,17 @@ Permanent direction: Proposed fix scope and required approval gates.
 ```
 
 ## Resolved Issues
+
+### ISS-004: Two DNS wiki-links failed to open the published article
+
+- Severity: Medium
+- Found: 2026-11-26
+- Status: Resolved
+- Affected paths: `src/content.config.ts`, `src/lib/content/build-index.ts`
+
+The TCP/UDP article retained a missing-link span after its DNS target became available. The DNS troubleshooting log linked to the raw filename, while Astro served the article at `/gilgob/knowledge/network/dns는-어떻게-동작할까/`.
+
+The Markdown loader reused the referring file's rendered HTML when its digest was unchanged. Indexed collections now render against the current wiki-link index at page build time. The index uses Astro's segment slugging and nested index convention for file-derived routes. The navigation regression follows both links to the published heading.
 
 ### ISS-003: Multiple featured projects created competing homepage starts
 

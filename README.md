@@ -86,6 +86,8 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
+GitHub 활동 영역의 빈 상태, 최신 캐시, 만료된 캐시를 한 번에 확인하려면 저장소 루트에서 `npm run test:github-states`를 실행합니다. 현재 작업 폴더의 소스를 임시 폴더로 복사하고 GitHub 토큰 없이 각 상태를 빌드해 데스크톱과 모바일에서 검사합니다. 기존 캐시와 빌드 결과는 실행 중에도 유지됩니다. 미리보기에는 로컬 포트 4321을 사용합니다.
+
 `npm run verify`는 Astro 타입 검사, 단위·통합 테스트, 정적 빌드와 Pagefind 색인을 실행합니다. Pagefind는 한국어 stemming(어근 확장)을 지원하지 않으므로 조사나 활용형을 자동으로 같은 단어로 묶지 못합니다. 검색이 누락되면 제목·태그에 실제로 쓰인 더 정확한 단어로 검색합니다.
 
 ## 포트폴리오 PDF 내보내기

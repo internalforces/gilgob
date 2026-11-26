@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import fg from 'fast-glob';
+import { slug as githubSlug } from 'github-slugger';
 import matter from 'gray-matter';
 import { explorationSchema, knowledgeSchema, logSchema, projectSchema } from './schema';
 import { resolveContainedAttachment } from './attachment-path';
@@ -54,7 +55,12 @@ async function parseDocument(contentRoot: string, sourcePath: string): Promise<P
   const parsed = matter(source);
   const frontmatter = schemas[kind].parse(parsed.data) as ContentFrontmatter;
   const relativePath = sourcePath.slice(kind.length + 1).replace(/\.(?:md|mdx)$/i, '');
-  const slug = frontmatter.slug ?? relativePath;
+  // Astro's glob loader slugifies each path segment and folds a nested index into its directory.
+  const slug = frontmatter.slug ?? relativePath
+    .split('/')
+    .map((segment) => githubSlug(segment))
+    .join('/')
+    .replace(/\/index$/, '');
   const id = `${kind}/${slug}`;
 
   return {
