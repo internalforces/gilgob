@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="363" viewBox="0 0 400 363" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">성적표에 서명하고 검증하는 흐름</title>
+  <desc id="desc">교수는 성적표와 자신의 개인키로 서명을 만든 뒤 성적표와 서명을 보낸다. 학생은 받은 두 값과 이미 신뢰하는 교수의 공개키로 서명의 유효성을 확인한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#52627a"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="399" height="362" rx="16" fill="#f6f8fb" stroke="#dce3ec"/>
+  <rect x="12" y="12" width="376" height="141" rx="12" fill="#fff" stroke="#dce3ec"/>
+  <rect x="12" y="209" width="376" height="142" rx="12" fill="#fff" stroke="#dce3ec"/>
+
+  <g fill="none" stroke="#52627a" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M106 98v10h80l11 7"/>
+    <path d="M294 98v10h-80l-11 7"/>
+    <path d="M200 153v56" stroke-dasharray="4 4"/>
+    <path d="M106 295v11h80l11 7"/>
+    <path d="M294 295v11h-80l-11 7"/>
+  </g>
+
+  <g font-family="system-ui, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+    <g fill="#0d1b36" font-size="21" font-weight="700">
+      <text x="24" y="43">교수 · 서명</text>
+      <text x="24" y="240">학생 · 검증</text>
+    </g>
+    <g stroke-width="1">
+      <rect x="24" y="55" width="164" height="43" rx="8" fill="#f6f8fb" stroke="#dce3ec"/>
+      <rect x="212" y="55" width="164" height="43" rx="8" fill="#eaf1ff" stroke="#bdd1ff"/>
+      <rect x="24" y="252" width="164" height="43" rx="8" fill="#f6f8fb" stroke="#dce3ec"/>
+      <rect x="212" y="252" width="164" height="43" rx="8" fill="#e6f7ef" stroke="#b4e5d0"/>
+    </g>
+    <g fill="#0d1b36" font-size="18" font-weight="650" text-anchor="middle">
+      <text x="106" y="83">성적표</text>
+      <text x="294" y="83" fill="#164694">교수의 개인키</text>
+      <text x="106" y="279">받은 성적표와 서명</text>
+      <text x="294" y="271" fill="#145d48">교수의 공개키</text>
+      <text x="294" y="287" fill="#145d48" font-size="14" font-weight="500">신뢰할 수 있는 키</text>
+      <text x="200" y="139">서명 생성</text>
+      <text x="200" y="337">서명 유효 여부 확인</text>
+    </g>
+    <rect x="107" y="164" width="186" height="34" rx="17" fill="#e7edf6"/>
+    <text x="200" y="187" fill="#0d1b36" font-size="17" font-weight="650" text-anchor="middle">성적표와 서명 전송</text>
+  </g>
+</svg>

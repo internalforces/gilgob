@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="355" viewBox="0 0 400 355" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">3의 배수를 7로 나눈 나머지</title>
+  <desc id="desc">0에서 시작해 매번 3을 더한 뒤 7로 나누면 나머지가 0, 3, 6, 2, 5, 1, 4, 0 순으로 반복된다. 다섯 번 더하면 나머지가 1이므로 5는 mod 7에서 3의 곱셈 역원이다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#52627a"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="399" height="354" rx="16" fill="#f6f8fb" stroke="#dce3ec"/>
+  <rect x="12" y="12" width="376" height="252" rx="12" fill="#fff" stroke="#dce3ec"/>
+
+  <g fill="none" stroke="#52627a" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M220 45Q252 50 266 67"/>
+    <path d="M291 96Q312 114 311 138"/>
+    <path d="M294 174Q286 195 263 210"/>
+    <path d="M226 222H174"/>
+    <path d="M137 210Q114 195 106 174"/>
+    <path d="M89 138Q88 114 109 96"/>
+    <path d="M134 67Q148 50 180 45"/>
+  </g>
+
+  <g fill="#f6f8fb" stroke="#c6d2e0">
+    <circle cx="200" cy="42" r="19"/>
+    <circle cx="280" cy="80" r="19"/>
+    <circle cx="305" cy="155" r="19"/>
+    <circle cx="245" cy="222" r="19"/>
+    <circle cx="155" cy="222" r="19"/>
+    <circle cx="120" cy="80" r="19"/>
+    <circle cx="95" cy="155" r="19" fill="#e6f7ef" stroke="#4d927c" stroke-width="2"/>
+  </g>
+
+  <g font-family="system-ui, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">
+    <g fill="#0d1b36" font-size="21" font-weight="700">
+      <text x="200" y="49">0</text>
+      <text x="280" y="87">3</text>
+      <text x="305" y="162">6</text>
+      <text x="245" y="229">2</text>
+      <text x="155" y="229">5</text>
+      <text x="95" y="162" fill="#145d48">1</text>
+      <text x="120" y="87">4</text>
+    </g>
+    <text x="200" y="135" fill="#0d1b36" font-size="26" font-weight="700">mod 7</text>
+    <text x="200" y="163" fill="#52627a" font-size="17">매번 3씩 더한 나머지</text>
+    <rect x="12" y="276" width="376" height="67" rx="12" fill="#e6f7ef" stroke="#b4e5d0"/>
+    <text x="200" y="305" fill="#145d48" font-size="22" font-weight="700">3 × 5 = 15 ≡ 1 (mod 7)</text>
+    <text x="200" y="328" fill="#145d48" font-size="17">5는 mod 7에서 3의 곱셈 역원</text>
+  </g>
+</svg>

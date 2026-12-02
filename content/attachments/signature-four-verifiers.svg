@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="422" viewBox="0 0 400 422" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">네 전자서명 방식의 서명과 검증에서 쓰는 값</title>
+  <desc id="desc">ElGamal은 (r, s)를 보내고 거듭제곱 식 두 개의 나머지를 비교한다. Schnorr는 (e, s)를 보내고 복원한 R로 다시 계산한 값과 e를 비교한다. DSA와 ECDSA는 모두 (r, s)를 보낸다. DSA는 거듭제곱으로, ECDSA는 두 점을 더해 얻은 x좌표로 검증값을 계산한 뒤 각각 r과 비교한다.</desc>
+  <rect x=".5" y=".5" width="399" height="421" rx="16" fill="#f6f8fb" stroke="#dce3ec"/>
+  <g fill="#fff" stroke="#dce3ec">
+    <rect x="12" y="47" width="376" height="84" rx="10"/>
+    <rect x="12" y="140" width="376" height="84" rx="10"/>
+    <rect x="12" y="233" width="376" height="84" rx="10"/>
+    <rect x="12" y="326" width="376" height="84" rx="10"/>
+  </g>
+  <g stroke="#dce3ec">
+    <path d="M200 85v34m0 59v34m0 59v34m0 59v34"/>
+  </g>
+  <g font-family="system-ui, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+    <g font-size="17" font-weight="700">
+      <text x="24" y="32" fill="#164694">k로 시작하는 서명</text>
+      <text x="216" y="32" fill="#145d48">검증 때 비교하는 값</text>
+    </g>
+    <g fill="#0d1b36" font-size="21" font-weight="700">
+      <text x="24" y="74">ElGamal<tspan dx="10" fill="#52627a" font-size="16" font-weight="600">(r, s)</tspan></text>
+      <text x="24" y="167">Schnorr<tspan dx="10" fill="#52627a" font-size="16" font-weight="600">(e, s)</tspan></text>
+      <text x="24" y="260">DSA<tspan dx="10" fill="#52627a" font-size="16" font-weight="600">(r, s)</tspan></text>
+      <text x="24" y="353">ECDSA<tspan dx="10" fill="#52627a" font-size="16" font-weight="600">(r, s)</tspan></text>
+    </g>
+    <g font-size="18" font-weight="650">
+      <g fill="#164694">
+        <text x="24" y="103">r = gᵏ mod p</text>
+        <text x="24" y="196">R = gᵏ mod p</text>
+        <text x="24" y="289">t = gᵏ mod p</text>
+        <text x="24" y="382">x = kG의 x좌표</text>
+      </g>
+      <g fill="#145d48">
+        <text x="216" y="103">gᵐ ↔ yʳ · rˢ</text>
+        <text x="216" y="196">H(M ‖ R′) ↔ e</text>
+        <text x="216" y="289">다시 계산한 v ↔ r</text>
+        <text x="216" y="382">x(P) mod n ↔ r</text>
+      </g>
+    </g>
+    <g fill="#52627a" font-size="15">
+      <text x="24" y="214">R과 메시지로 e 계산</text>
+      <text x="24" y="307">r = t mod q</text>
+      <text x="24" y="400">r = x mod n</text>
+      <text x="216" y="121">양쪽을 mod p로 계산</text>
+      <text x="216" y="214">공개키로 R′ 복원</text>
+      <text x="216" y="307">거듭제곱 → mod p, q</text>
+      <text x="216" y="400">P = u₁G + u₂Q</text>
+    </g>
+  </g>
+</svg>

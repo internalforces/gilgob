@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="478" viewBox="0 0 400 478" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">17을 법으로 하는 타원곡선의 점과 3G</title>
+  <desc id="desc">y 제곱과 x 세제곱 더하기 2x 더하기 2가 mod 17에서 같은 18개의 좌표를 표시했다. G는 (5, 1), G와 G를 더한 2G는 (6, 3), 3G는 (10, 6)이다. G의 위수는 19이고 k가 3일 때 R의 x좌표는 10이다.</desc>
+  <defs>
+    <pattern id="grid" x="48" y="113" width="19" height="17" patternUnits="userSpaceOnUse">
+      <path d="M19 0H0V17" fill="none" stroke="#e7edf6" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x=".5" y=".5" width="399" height="477" rx="16" fill="#f6f8fb" stroke="#dce3ec"/>
+  <rect x="12" y="12" width="376" height="407" rx="12" fill="#fff" stroke="#dce3ec"/>
+  <rect x="48" y="113" width="304" height="272" fill="url(#grid)" stroke="#e7edf6"/>
+
+  <g fill="none" stroke="#c6d2e0">
+    <path d="M48 113v272h304" stroke="#52627a" stroke-width="1.5"/>
+    <path d="M44 113h4m-4 68h4m-4 68h4m-4 68h4m-4 68h4M48 385v4m76-4v4m76-4v4m76-4v4m76-4v4"/>
+  </g>
+  <path d="M238 283v102" stroke="#4d927c" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g fill="#8192a9">
+    <circle cx="48" cy="283" r="3.5"/>
+    <circle cx="48" cy="198" r="3.5"/>
+    <circle cx="105" cy="368" r="3.5"/>
+    <circle cx="105" cy="113" r="3.5"/>
+    <circle cx="143" cy="113" r="3.5"/>
+    <circle cx="162" cy="147" r="3.5"/>
+    <circle cx="181" cy="283" r="3.5"/>
+    <circle cx="181" cy="198" r="3.5"/>
+    <circle cx="219" cy="368" r="3.5"/>
+    <circle cx="219" cy="113" r="3.5"/>
+    <circle cx="238" cy="198" r="3.5"/>
+    <circle cx="295" cy="266" r="3.5"/>
+    <circle cx="295" cy="215" r="3.5"/>
+    <circle cx="352" cy="317" r="3.5"/>
+    <circle cx="352" cy="164" r="3.5"/>
+  </g>
+  <g stroke="#fff" stroke-width="2">
+    <circle cx="143" cy="368" r="6" fill="#164694"/>
+    <circle cx="162" cy="334" r="6" fill="#164694"/>
+    <circle cx="238" cy="283" r="6" fill="#145d48"/>
+  </g>
+  <g fill="none" stroke-width="1.5">
+    <path d="M131 356l9 8m33-36-7 4" stroke="#164694"/>
+    <path d="M248 274l-6 6" stroke="#145d48"/>
+  </g>
+
+  <g font-family="system-ui, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+    <text x="24" y="44" fill="#0d1b36" font-size="22" font-weight="700">유한체 위의 타원곡선</text>
+    <text x="24" y="72" fill="#52627a" font-size="18">y² ≡ x³ + 2x + 2 (mod 17)</text>
+    <g fill="#52627a" font-size="14" text-anchor="end">
+      <text x="39" y="118">16</text>
+      <text x="39" y="186">12</text>
+      <text x="39" y="254">8</text>
+      <text x="39" y="322">4</text>
+      <text x="39" y="390">0</text>
+    </g>
+    <g fill="#52627a" font-size="14" text-anchor="middle">
+      <text x="48" y="405">0</text>
+      <text x="124" y="405">4</text>
+      <text x="200" y="405">8</text>
+      <text x="238" y="405" fill="#145d48" font-weight="700">10</text>
+      <text x="276" y="405">12</text>
+      <text x="352" y="405">16</text>
+      <text x="48" y="104" font-weight="700">y</text>
+      <text x="371" y="390" font-weight="700">x</text>
+    </g>
+    <g font-size="16" font-weight="700" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+      <text x="64" y="354" fill="#164694">G (5, 1)</text>
+      <text x="177" y="329" fill="#164694">2G (6, 3)</text>
+      <text x="251" y="272" fill="#145d48">3G (10, 6)</text>
+    </g>
+    <rect x="12" y="431" width="376" height="35" rx="10" fill="#e6f7ef" stroke="#b4e5d0"/>
+    <text x="27" y="454" fill="#145d48" font-size="17" font-weight="650">G의 위수 n = 19</text>
+    <text x="373" y="454" fill="#145d48" font-size="17" font-weight="650" text-anchor="end">R = 3G → x = 10</text>
+  </g>
+</svg>
