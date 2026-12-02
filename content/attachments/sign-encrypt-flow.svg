@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="552" viewBox="0 0 456 552" role="img" aria-labelledby="flow-title flow-description" xml:lang="ko">
+  <title id="flow-title">서명한 문서를 암호화해 보내는 순서</title>
+  <desc id="flow-description">A가 자신의 개인키로 문서에 서명하고 문서와 서명을 B의 공개키로 암호화해 보낸다. B는 받은 암호문을 자신의 개인키로 복호화한 뒤 A의 공개키로 서명을 검증한다.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#52627a"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="455" height="551" rx="16" fill="#f6f8fb" stroke="#dce3ec"/>
+  <g fill="#fff" stroke="#dce3ec">
+    <rect x="12" y="12" width="432" height="236" rx="12"/>
+    <rect x="12" y="304" width="432" height="236" rx="12"/>
+  </g>
+
+  <g fill="none" stroke="#52627a" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M228 122v40"/>
+    <path d="M228 232v118" stroke-dasharray="4 4"/>
+    <path d="M228 414v40"/>
+  </g>
+
+  <g font-family="system-ui, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+    <g fill="#0d1b36" font-size="24" font-weight="700">
+      <text x="25" y="44">송신자 A</text>
+      <text x="25" y="336">수신자 B</text>
+    </g>
+
+    <g fill="#52627a" font-size="19">
+      <text x="247" y="147">문서 + 서명</text>
+      <text x="247" y="439">문서 + 서명</text>
+    </g>
+
+    <rect x="156" y="257" width="144" height="38" rx="19" fill="#e7edf6"/>
+    <text x="228" y="283" fill="#0d1b36" font-size="20" font-weight="650" text-anchor="middle">암호문 전송</text>
+
+    <g fill="#eaf1ff" stroke="#bdd1ff">
+      <rect x="24" y="60" width="408" height="62" rx="9"/>
+      <rect x="24" y="456" width="408" height="62" rx="9"/>
+    </g>
+    <g fill="#e6f7ef" stroke="#b4e5d0">
+      <rect x="24" y="164" width="408" height="68" rx="9"/>
+      <rect x="24" y="352" width="408" height="62" rx="9"/>
+    </g>
+
+    <g fill="#0d1b36" font-size="24" font-weight="700">
+      <text x="42" y="100">1. 문서에 서명</text>
+      <text x="42" y="207">2. 문서와 서명 암호화</text>
+      <text x="42" y="392">3. 암호문 복호화</text>
+      <text x="42" y="496">4. 서명 검증</text>
+    </g>
+    <g font-size="22" font-weight="700" text-anchor="end">
+      <text x="414" y="100" fill="#164694">A의 개인키</text>
+      <text x="414" y="207" fill="#145d48">B의 공개키</text>
+      <text x="414" y="392" fill="#145d48">B의 개인키</text>
+      <text x="414" y="496" fill="#164694">A의 공개키</text>
+    </g>
+  </g>
+</svg>
