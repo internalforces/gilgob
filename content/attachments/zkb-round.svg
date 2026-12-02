@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="360" viewBox="0 0 368 360" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">상호작용형 영지식 증명의 한 라운드</title>
+  <desc id="desc">증명자에서 검증자로 커밋 x가 간다. 검증자는 도전 e를 보낸다. 증명자가 응답 y를 돌려주면 검증자가 공개값으로 수락 여부를 판단한다.</desc>
+
+  <defs>
+    <marker id="from-prover" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#2157ad"/>
+    </marker>
+    <marker id="from-verifier" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#176750"/>
+    </marker>
+  </defs>
+
+  <rect x=".5" y=".5" width="367" height="359" rx="16" fill="#f6f8fb" stroke="#dce3ec"/>
+  <rect x="18" y="18" width="120" height="44" rx="9" fill="#eaf1ff" stroke="#bdd1ff"/>
+  <rect x="230" y="18" width="120" height="44" rx="9" fill="#e6f7ef" stroke="#b4e5d0"/>
+  <path d="M78 62v214m212-214v214" stroke="#9cacc3" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <g fill="none" stroke-width="2.5">
+    <path d="M78 119h212" stroke="#2157ad" marker-end="url(#from-prover)"/>
+    <path d="M290 177H78" stroke="#176750" marker-end="url(#from-verifier)"/>
+    <path d="M78 235h212" stroke="#2157ad" marker-end="url(#from-prover)"/>
+  </g>
+  <circle cx="78" cy="119" r="4" fill="#2157ad"/>
+  <circle cx="290" cy="177" r="4" fill="#176750"/>
+  <circle cx="78" cy="235" r="4" fill="#2157ad"/>
+  <rect x="211" y="276" width="139" height="66" rx="9" fill="#fff" stroke="#b4e5d0"/>
+
+  <g font-family="system-ui, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle" font-size="20" font-weight="700">
+    <text x="78" y="47" fill="#164694">증명자</text>
+    <text x="290" y="47" fill="#145d48">검증자</text>
+    <text x="184" y="108" fill="#164694">커밋 x</text>
+    <text x="184" y="166" fill="#145d48">도전 e</text>
+    <text x="184" y="224" fill="#164694">응답 y</text>
+    <text x="280.5" y="302" fill="#145d48">검증</text>
+    <text x="280.5" y="329" fill="#52627a" font-size="17" font-weight="600">공개값으로 검사</text>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+---
+interface Props { caption: string }
+const { caption } = Astro.props;
+---
+
+<figure class="study-figure">
+  <slot />
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .study-figure {
+    max-inline-size: min(100%, 26rem);
+    margin: 1.5rem auto;
+  }
+
+  .study-figure :global(p) {
+    margin: 0;
+  }
+
+  .study-figure :global(img) {
+    margin-inline: auto;
+  }
+</style>

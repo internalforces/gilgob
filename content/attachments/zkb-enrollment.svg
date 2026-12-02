@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="418" viewBox="0 0 368 418" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">생체인식의 등록, 검증과 식별</title>
+  <desc id="desc">등록할 때 샘플에서 특징을 추출해 신원별 템플릿을 저장한다. 새 샘플에서 추출한 특징은 주장한 신원의 템플릿 하나와 비교해 검증하거나 여러 등록 템플릿을 검색해 식별한다.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#52627a"/>
+    </marker>
+  </defs>
+
+  <rect x=".5" y=".5" width="367" height="417" rx="16" fill="#f6f8fb" stroke="#dce3ec"/>
+  <rect x="14" y="14" width="340" height="145" rx="12" fill="#fff" stroke="#dce3ec"/>
+  <rect x="33" y="54" width="128" height="36" rx="8" fill="#f6f8fb" stroke="#dce3ec"/>
+  <rect x="207" y="54" width="128" height="36" rx="8" fill="#f6f8fb" stroke="#dce3ec"/>
+  <rect x="91" y="112" width="202" height="35" rx="8" fill="#e6f7ef" stroke="#b4e5d0"/>
+
+  <rect x="14" y="180" width="340" height="224" rx="12" fill="#fff" stroke="#dce3ec"/>
+  <rect x="70" y="222" width="228" height="36" rx="8" fill="#f6f8fb" stroke="#dce3ec"/>
+  <rect x="25" y="293" width="151" height="97" rx="9" fill="#eaf1ff" stroke="#bdd1ff"/>
+  <rect x="192" y="293" width="151" height="97" rx="9" fill="#eaf1ff" stroke="#bdd1ff"/>
+
+  <g fill="none" stroke="#52627a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M166 72h36" marker-end="url(#arrow)"/>
+    <path d="M271 90v9h-79v12" marker-end="url(#arrow)"/>
+    <path d="M184 258v17"/>
+    <path d="M184 275h-84v17" marker-end="url(#arrow)"/>
+    <path d="M184 275h84v17" marker-end="url(#arrow)"/>
+  </g>
+
+  <g font-family="system-ui, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">
+    <g fill="#0d1b36" font-size="20" font-weight="700">
+      <text x="184" y="42">등록</text>
+      <text x="184" y="208">인식</text>
+    </g>
+    <g fill="#0d1b36" font-size="19" font-weight="600">
+      <text x="97" y="79">샘플 획득</text>
+      <text x="271" y="79">특징 추출</text>
+      <text x="192" y="136" fill="#145d48">신원별 템플릿 저장</text>
+      <text x="184" y="247">새 샘플 → 특징 추출</text>
+    </g>
+    <g fill="#164694" font-size="20" font-weight="700">
+      <text x="100.5" y="320">1:1 검증</text>
+      <text x="267.5" y="320">1:N 식별</text>
+    </g>
+    <g fill="#0d1b36" font-size="17" font-weight="600">
+      <text x="100.5" y="346">템플릿 하나 비교</text>
+      <text x="267.5" y="346">여러 템플릿 검색</text>
+      <text x="100.5" y="371" fill="#52627a">수락 또는 거부</text>
+      <text x="267.5" y="371" fill="#52627a">후보 또는 없음</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="366" viewBox="0 0 368 366" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">알리바바 동굴 구조</title>
+  <desc id="desc">검증자는 동굴 밖에서 기다린다. 굽은 입구 뒤의 갈림길에서 A와 B 통로가 나뉘고, 각 통로의 뒤쪽은 잠긴 비밀문으로 연결된다.</desc>
+
+  <rect x=".5" y=".5" width="367" height="365" rx="16" fill="#f6f8fb" stroke="#dce3ec"/>
+  <path d="M20 68h108m30 0h190" stroke="#c8d5e6" stroke-dasharray="4 5"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M184 146v-23q0-13-13-13h-15q-13 0-13-13V68" stroke="#c8d5e6" stroke-width="30" stroke-linecap="butt"/>
+    <path d="M184 146C145 146 94 168 85 216c-10 50 21 81 70 81h28" stroke="#c9dafa" stroke-width="30"/>
+    <path d="M184 146c39 0 90 22 99 70 10 50-21 81-70 81h-28" stroke="#bfe3d7" stroke-width="30"/>
+    <path d="M184 146v-23q0-13-13-13h-15q-13 0-13-13V68" stroke="#fff" stroke-width="23" stroke-linecap="butt"/>
+    <path d="M184 146C145 146 94 168 85 216c-10 50 21 81 70 81h28" stroke="#fff" stroke-width="23"/>
+    <path d="M184 146c39 0 90 22 99 70 10 50-21 81-70 81h-28" stroke="#fff" stroke-width="23"/>
+  </g>
+
+  <circle cx="184" cy="146" r="5" fill="#52627a"/>
+  <circle cx="85" cy="222" r="5" fill="#2157ad"/>
+  <circle cx="283" cy="222" r="5" fill="#176750"/>
+  <rect x="171" y="279" width="26" height="36" rx="4" fill="#0d1b36"/>
+  <path d="M180 296v-3a4 4 0 0 1 8 0v3m-9 0h10v7h-10z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <circle cx="113" cy="32" r="5" fill="#0d1b36"/>
+  <path d="M105 46v-1a8 8 0 0 1 16 0v1" fill="none" stroke="#0d1b36" stroke-width="2.5" stroke-linecap="round"/>
+  <g font-family="system-ui, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" text-anchor="middle">
+    <text x="201" y="45" fill="#0d1b36" font-size="20" font-weight="700">동굴 밖 검증자</text>
+    <text x="216" y="96" fill="#52627a" font-size="19" font-weight="600">동굴 입구</text>
+    <text x="184" y="192" fill="#52627a" font-size="19" font-weight="600">시야 밖 갈림길</text>
+    <text x="46" y="229" fill="#2157ad" font-size="20" font-weight="700">A 길</text>
+    <text x="322" y="229" fill="#176750" font-size="20" font-weight="700">B 길</text>
+    <text x="184" y="343" fill="#0d1b36" font-size="20" font-weight="700">잠긴 비밀문</text>
+  </g>
+</svg>

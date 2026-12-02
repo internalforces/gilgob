@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="362" viewBox="0 0 360 362" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">유사도 임계값에 따른 FAR과 FRR</title>
+  <desc id="desc">임계값이 20 이하면 FAR 100%, FRR 0%다. 20 초과 40 이하에서 60%와 0%, 40 초과 50 이하에서 25%와 5%, 50 초과 60 이하에서 두 비율이 10%, 60 초과 80 이하에서 0%와 40%, 80 초과에서 0%와 100%다. 빈 원은 경계값 제외, 채운 원은 포함을 나타낸다.</desc>
+  <rect x=".5" y=".5" width="359" height="361" rx="14" fill="#f6f8fb" stroke="#dce3ec"/>
+  <rect x="10.5" y="79.5" width="339" height="228" rx="10" fill="#fff" stroke="#dce3ec"/>
+  <g font-family="system-ui, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+    <text x="22" y="34" fill="#0d1b36" font-size="23" font-weight="700">임계값과 두 오류율</text>
+    <g fill="#374764" font-size="16" font-weight="650">
+      <path d="M22 60h25" stroke="#9d432b" stroke-width="3" stroke-dasharray="5 4"/>
+      <text x="53" y="66">FAR</text>
+      <path d="M133 60h25" stroke="#164694" stroke-width="3"/>
+      <text x="164" y="66">FRR</text>
+      <text x="53" y="101">오류율(%)</text>
+    </g>
+    <rect x="194.5" y="116" width="28.3" height="148" fill="#e7f6ef"/>
+    <g stroke="#dce3ec" fill="none">
+      <path d="M53 116H336M53 153H336M53 190H336M53 227H336"/>
+      <path d="M53 116V264H336" stroke="#65708a" stroke-width="1.5"/>
+      <path d="M53 264v5m56.6-5v5m56.6-5v5m28.3-5v5m28.3-5v5m56.6-5v5m56.6-5v5" stroke="#65708a"/>
+    </g>
+    <g fill="#374764" font-size="15" text-anchor="end">
+      <text x="45" y="121">100</text><text x="45" y="158">75</text>
+      <text x="45" y="195">50</text><text x="45" y="232">25</text>
+      <text x="45" y="269">0</text>
+    </g>
+    <g fill="none">
+      <path d="M53 264H166.2M166.2 256.6H194.5M194.5 249.2H222.8M222.8 204.8H279.4M279.4 116H336" stroke="#164694" stroke-width="3.5"/>
+      <path d="M53 116H109.6M109.6 175.2H166.2M166.2 227H194.5M194.5 249.2H222.8M222.8 264H336" stroke="#9d432b" stroke-width="3" stroke-dasharray="5 4"/>
+    </g>
+    <g stroke="#164694" stroke-width="1.7">
+      <g fill="#164694">
+        <circle cx="166.2" cy="264" r="2.6"/><circle cx="194.5" cy="256.6" r="2.6"/>
+        <circle cx="279.4" cy="204.8" r="2.6"/>
+      </g>
+      <g fill="#fff">
+        <circle cx="166.2" cy="256.6" r="2.6"/><circle cx="222.8" cy="204.8" r="2.6"/>
+        <circle cx="279.4" cy="116" r="2.6"/>
+      </g>
+    </g>
+    <g stroke="#9d432b" stroke-width="1.7">
+      <g fill="#9d432b">
+        <circle cx="109.6" cy="116" r="2.6"/><circle cx="166.2" cy="175.2" r="2.6"/>
+        <circle cx="194.5" cy="227" r="2.6"/>
+      </g>
+      <g fill="#fff">
+        <circle cx="109.6" cy="175.2" r="2.6"/><circle cx="166.2" cy="227" r="2.6"/>
+        <circle cx="222.8" cy="264" r="2.6"/>
+      </g>
+    </g>
+    <g stroke="#145d48" stroke-width="1.8">
+      <circle cx="194.5" cy="249.2" r="3.1" fill="#fff"/>
+      <circle cx="222.8" cy="249.2" r="3.1" fill="#145d48"/>
+    </g>
+    <g fill="#374764" font-size="15" text-anchor="middle">
+      <text x="53" y="284">0</text><text x="109.6" y="284">20</text>
+      <text x="166.2" y="284">40</text><text x="194.5" y="284">50</text>
+      <text x="222.8" y="284">60</text><text x="279.4" y="284">80</text>
+      <text x="336" y="284">100</text>
+      <text x="194.5" y="301" font-size="14" font-weight="650">유사도 임계값 T</text>
+    </g>
+    <rect x="10.5" y="316.5" width="339" height="35" rx="9" fill="#e7f6ef" stroke="#b4e5d0"/>
+    <text x="180" y="340" fill="#145d48" font-size="17" font-weight="700" text-anchor="middle">50 &lt; T ≤ 60에서 EER 10%</text>
+  </g>
+</svg>
