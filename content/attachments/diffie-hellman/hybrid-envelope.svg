@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 665" role="img" aria-labelledby="title description">
+  <title id="title">AES-GCM과 RSA-OAEP를 사용하는 하이브리드 암호화</title>
+  <desc id="description">A는 새 대칭키 K로 AES-GCM 본문 암호화를 수행하고, B의 공개키로 RSA-OAEP를 사용해 K를 보호한다. B는 보호된 K, nonce, 암호문, 태그를 받아 자신의 개인키로 K를 복구한다. AES-GCM 인증 태그를 확인해 검증을 통과했을 때만 평문을 사용한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="m1 1 8 4-8 4" fill="none" stroke="#52627a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { fill: #0d1b36; font: 22px 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif; }
+      .heading { font-weight: 700; }
+      .label { fill: #374761; }
+      .flow { fill: none; stroke: #52627a; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="520" height="665" rx="24" fill="#f6f8fb"/>
+  <rect x="142" y="62" width="236" height="50" rx="12" fill="#eaf1ff" stroke="#83a8f4" stroke-width="2"/>
+  <g stroke-width="2">
+    <g fill="#fff" stroke="#dce3ec">
+      <rect x="24" y="145" width="224" height="98" rx="12"/>
+      <rect x="272" y="145" width="224" height="98" rx="12"/>
+      <rect x="24" y="407" width="472" height="61" rx="12"/>
+      <rect x="24" y="497" width="472" height="73" rx="12"/>
+    </g>
+    <rect x="24" y="278" width="472" height="72" rx="12" fill="#eaf1ff" stroke="#83a8f4"/>
+    <rect x="24" y="607" width="224" height="37" rx="12" fill="#ebf8f2" stroke="#8fc5b1"/>
+    <rect x="272" y="607" width="224" height="37" rx="12" fill="#fff1f2" stroke="#e0a5ad"/>
+  </g>
+
+  <g class="flow">
+    <path d="M260 113v12M136 125h248"/>
+    <path d="M136 125v16" marker-end="url(#arrow)"/>
+    <path d="M384 125v16" marker-end="url(#arrow)"/>
+    <path d="M136 246v14h248v-14"/>
+    <path d="M260 260v14" marker-end="url(#arrow)"/>
+    <path d="M260 353v50" marker-end="url(#arrow)"/>
+    <path d="M260 471v22" marker-end="url(#arrow)"/>
+    <path d="M260 573v14M136 587h248"/>
+    <path d="M136 587v16" marker-end="url(#arrow)"/>
+    <path d="M384 587v16" marker-end="url(#arrow)"/>
+  </g>
+
+  <text class="heading" x="29" y="43">송신자 A</text>
+  <text class="heading" x="29" y="390">수신자 B</text>
+  <g text-anchor="middle">
+    <text class="heading" x="260" y="95">새 대칭키 K</text>
+    <text class="heading" x="136" y="187">RSA-OAEP</text>
+    <text class="label" x="136" y="218">B의 공개키로 K 보호</text>
+    <text class="heading" x="384" y="187">AES-GCM</text>
+    <text class="label" x="384" y="218">K와 nonce로 암호화</text>
+    <text class="heading" x="260" y="308">B에게 한 묶음으로 전송</text>
+    <text class="label" x="260" y="335">보호된 K · nonce · 암호문 · 태그</text>
+    <text x="260" y="446">RSA-OAEP로 B의 개인키를 써서 K 복구</text>
+    <text class="heading" x="260" y="527">AES-GCM으로 복호화와 태그 검증</text>
+    <text class="label" x="260" y="553">K · nonce · 암호문 · 태그 사용</text>
+    <text class="heading" x="136" y="633">성공 · 평문 사용</text>
+    <text class="heading" x="384" y="633">실패 · 폐기</text>
+  </g>
+</svg>
