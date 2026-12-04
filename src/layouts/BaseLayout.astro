@@ -26,6 +26,7 @@ const {
   siteChrome = true,
 } = Astro.props;
 const robotsContent = robots ?? (noindex ? 'noindex, nofollow' : undefined);
+const isUnlisted = robotsContent?.split(',').some((rule) => rule.trim() === 'noindex');
 const pageTitle = title === SITE_CONFIG.name ? title : `${title} · ${SITE_CONFIG.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, SITE_CONFIG.site).href;
 const socialImagePath = image ?? '/og-default.svg';
@@ -40,6 +41,23 @@ const socialImage = socialImagePath
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {isUnlisted && <meta name="referrer" content="no-referrer" />}
+    {import.meta.env.PROD && !isUnlisted && (
+      <script is:inline>
+        if (location.origin === 'https://internalforces.github.io' && location.pathname.startsWith('/gilgob/')) {
+          const measurementId = 'G-JMZ9DKMMS1';
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', measurementId);
+
+          const tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+          document.head.appendChild(tag);
+        }
+      </script>
+    )}
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
