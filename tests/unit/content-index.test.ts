@@ -83,7 +83,7 @@ describe('content index', () => {
     expect(target).toMatchObject({
       id: 'knowledge/database/b-tree',
       slug: 'database/b-tree',
-      url: '/knowledge/database/b-tree',
+      url: '/knowledge/database/b-tree/',
       created: '2026-08-18',
       updated: '2026-08-19',
       draft: false,
@@ -109,7 +109,7 @@ describe('content index', () => {
       const index = await buildContentIndex(root);
       expect(index.documents[0]).toMatchObject({
         id: 'knowledge/network-guides/dns는-어떻게-동작할까',
-        url: '/knowledge/network-guides/dns는-어떻게-동작할까',
+        url: '/knowledge/network-guides/dns는-어떻게-동작할까/',
       });
     } finally {
       await rm(root, { recursive: true, force: true });

@@ -26,7 +26,7 @@ test('mounts the graph only on its route and exposes real keyboard node controls
   await expect(page.getByRole('region', { name: '선택한 노드 상세' })).toContainText('B-Tree는 왜 DB Index에 사용될까?');
   await expect(page.getByRole('link', { name: '문서 읽기' })).toHaveAttribute(
     'href',
-    pagePath('/knowledge/database/b-tree-index'),
+    pagePath('/knowledge/database/b-tree-index/'),
   );
 });
 

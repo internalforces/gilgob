@@ -34,7 +34,7 @@ export function normalizeEntry(kind: ContentKind, entry: QueryEntry): Normalized
     id: `${kind}/${slug}`,
     kind,
     slug,
-    url: `/${kind}/${slug}`,
+    url: `/${kind}/${slug}/`,
     data: entry.data,
     body: entry.body ?? '',
   };

@@ -18,7 +18,7 @@ test('renders the linked skill hierarchy with semantic progress', async ({ page 
   const related = page.getByRole('link', { name: 'B-Tree는 왜 DB Index에 사용될까?' }).first();
   await expect(related).toHaveAttribute(
     'href',
-    pagePath('/knowledge/database/b-tree-index'),
+    pagePath('/knowledge/database/b-tree-index/'),
   );
 });
 
