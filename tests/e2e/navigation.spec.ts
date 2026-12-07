@@ -38,15 +38,17 @@ test('moves keyboard focus from the skip link to the main content', async ({ pag
 });
 
 test('opens the same DNS article from both wiki links', async ({ page }) => {
-  const dnsPath = pagePath('/knowledge/network/dns는-어떻게-동작할까');
+  const dnsPath = encodeURI(pagePath('/knowledge/network/dns는-어떻게-동작할까/'));
   const dnsTitle = 'DNS는 어떻게 동작할까?';
   for (const [source, label] of [
     ['/knowledge/network/tcp-udp/', 'DNS'],
     ['/logs/2026-09-03-dns-trace-and-troubleshooting/', dnsTitle],
   ]) {
     await page.goto(pagePath(source));
-    await page.locator('.prose').getByRole('link', { name: label, exact: true }).click();
-    await expect(page).toHaveURL((url) => decodeURI(url.pathname).replace(/\/$/, '') === dnsPath);
+    const link = page.locator('.prose').getByRole('link', { name: label, exact: true });
+    await expect(link).toHaveAttribute('href', dnsPath);
+    await link.click();
+    await expect(page).toHaveURL((url) => url.pathname === dnsPath);
     await expect(page.getByRole('heading', { level: 1, name: dnsTitle, exact: true })).toBeVisible();
   }
 });

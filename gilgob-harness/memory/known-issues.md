@@ -7,7 +7,7 @@ Harness Version: 1.1
 
 # Known Issues: gilgob
 
-_Last updated: 2026-11-26_
+_Last updated: 2026-12-07_
 
 ## Active Bugs
 
@@ -43,6 +43,15 @@ Permanent direction: Proposed fix scope and required approval gates.
 ```
 
 ## Resolved Issues
+
+### ISS-006: Internal detail links used URLs that redirected to the canonical URL
+
+- Severity: Medium
+- Found: 2026-12-07
+- Status: Resolved
+- Affected paths: `src/lib/content/queries.ts`, `src/lib/content/build-index.ts`, `tests/integration/content-routes.test.ts`, `tests/e2e/navigation.spec.ts`
+
+The production build emitted collection card and wiki links without a trailing slash, while the detail pages and sitemap declared URLs with a trailing slash. Both content URL generators now include the slash. The production-build regression compares the URLs of all public collection cards and sitemap entries against the corresponding detail canonicals. The navigation test checks the percent-encoded URL in both wiki links to the Korean DNS page.
 
 ### ISS-005: Opening the mobile menu could override keyboard focus
 

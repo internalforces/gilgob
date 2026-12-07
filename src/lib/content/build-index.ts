@@ -68,7 +68,7 @@ async function parseDocument(contentRoot: string, sourcePath: string): Promise<P
       id,
       kind,
       slug,
-      url: `/${kind}/${slug}`,
+      url: `/${kind}/${slug}/`,
       title: frontmatter.title,
       description: frontmatter.description,
       category: frontmatter.category,

@@ -3,6 +3,7 @@ import { access, readFile, rm, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import fg from 'fast-glob';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { SITE_CONFIG, withBase } from '../../src/config/site';
 import { readContentIndex } from '../../src/lib/content/index-store';
 
 const execFileAsync = promisify(execFile);
@@ -267,7 +268,6 @@ nextStep: "검증 범위를 확장합니다."
     expect(cardIds.sort()).toEqual(publishedIds);
     expect(detailIds.sort()).toEqual(publishedIds);
     for (const id of publishedIds) {
-      expect(indexHtml).toContain(`href="/gilgob/${id}"`);
       const detailHtml = await readFile(`${basePath}/${id}/index.html`, 'utf8');
       expect(detailHtml).toContain('data-pagefind-body');
     }
@@ -302,6 +302,34 @@ nextStep: "검증 범위를 확장합니다."
     expect(html).toContain('name="status"');
   });
 
+  it('uses the same public detail URLs in static cards, the sitemap, and canonical tags', async () => {
+    const sitemap = await readFile(`${basePath}/sitemap-0.xml`, 'utf8');
+    const sitemapUrls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => decodeHtmlAttribute(url));
+    const published = readContentIndex().documents.filter((document) => !document.draft);
+
+    for (const kind of ['knowledge', 'explorations', 'projects', 'logs']) {
+      const indexHtml = await readFile(`${basePath}/${kind}/index.html`, 'utf8');
+      const collectionUrl = new URL(withBase(`/${kind}/`), SITE_CONFIG.site);
+      const cardUrls = Array.from(
+        indexHtml.matchAll(/<h2 class="content-card__title">\s*<a href="([^"]+)"/g),
+        ([, href]) => new URL(decodeHtmlAttribute(href), collectionUrl).href,
+      );
+      const detailUrls = await Promise.all(published.filter((document) => document.kind === kind).map(async ({ id }) => {
+        const url = new URL(withBase(`/${id}/`), SITE_CONFIG.site).href;
+        const detailHtml = await readFile(`${basePath}/${id}/index.html`, 'utf8');
+        const canonicals = Array.from(detailHtml.matchAll(/<link rel="canonical" href="([^"]+)"/g),
+          ([, href]) => decodeHtmlAttribute(href));
+        expect(canonicals).toEqual([url]);
+        expect(detailHtml).not.toMatch(/<meta name="robots"[^>]*\bnoindex\b/i);
+        return url;
+      }));
+      const sitemapDetails = sitemapUrls.filter((url) => url.startsWith(collectionUrl.href) && url !== collectionUrl.href);
+
+      expect(cardUrls.sort()).toEqual(detailUrls.sort());
+      expect(sitemapDetails.sort()).toEqual(detailUrls);
+    }
+  });
+
   it('does not emit a production route for a draft fixture', async () => {
     await expect(access(`${basePath}/knowledge/__integration-draft/index.html`)).rejects.toMatchObject({ code: 'ENOENT' });
   });
@@ -311,7 +339,7 @@ nextStep: "검증 범위를 확장합니다."
 
     expect(html).toContain('초안 링크');
     expect(html).toContain('wiki-link--missing');
-    expect(html).not.toContain('href="/gilgob/knowledge/__integration-draft"');
+    expect(html).not.toContain(`href="${withBase('/knowledge/__integration-draft')}`);
   });
 
   it('places reading content before the mobile table of contents in the DOM', async () => {

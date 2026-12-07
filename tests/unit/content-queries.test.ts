@@ -51,7 +51,7 @@ describe('content queries', () => {
       id: 'knowledge/database/index-structure',
       kind: 'knowledge',
       slug: 'database/index-structure',
-      url: '/knowledge/database/index-structure',
+      url: '/knowledge/database/index-structure/',
       body: '# B-Tree',
     });
   });
